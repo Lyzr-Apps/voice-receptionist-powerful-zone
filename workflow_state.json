@@ -1,0 +1,86 @@
+{
+  "workflow_name": "AI Voice Receptionist System",
+  "workflow_type": "single_agent_voice",
+  "created_at": "2026-02-13",
+  "agents": [
+    {
+      "agent_id": "698ed3cbac05507136da6d90",
+      "name": "Voice Receptionist Agent",
+      "type": "voice",
+      "provider": "OpenAI",
+      "model": "gpt-4.1",
+      "temperature": 0.4,
+      "top_p": 0.95,
+      "capabilities": {
+        "voice": true,
+        "knowledge_base": true,
+        "tools": ["googlecalendar"]
+      },
+      "voice_config": {
+        "mode": "inbound",
+        "initiator": "human",
+        "language": "English",
+        "voice": "sage"
+      },
+      "knowledge_base": {
+        "rag_id": "698ed3ab7049059138dad4e8",
+        "rag_name": "voicereceptionistbusinesskbvfwb",
+        "description": "Business FAQs, operating hours, services, pricing, policies, and department information"
+      },
+      "tools": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "actions": [
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_LIST_EVENTS"
+          ]
+        }
+      ],
+      "response_schema": "response_schemas/voice_receptionist_agent_response.json"
+    }
+  ],
+  "knowledge_bases": [
+    {
+      "rag_id": "698ed3ab7049059138dad4e8",
+      "rag_name": "voicereceptionistbusinesskbvfwb",
+      "name": "voice_receptionist_business_kb",
+      "description": "Knowledge base containing business FAQs, operating hours, services, pricing, policies, department information, and general business details",
+      "linked_to_agent": "698ed3cbac05507136da6d90"
+    }
+  ],
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Inbound Call",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "voice_receptionist_agent",
+        "type": "Agent",
+        "label": "Voice Receptionist Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698ed3cbac05507136da6d90"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Call Completed",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "voice_receptionist_agent"
+      },
+      {
+        "source": "voice_receptionist_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

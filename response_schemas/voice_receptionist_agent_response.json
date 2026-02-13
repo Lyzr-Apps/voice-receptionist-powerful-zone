@@ -1,0 +1,8 @@
+{
+  "agent_name": "Voice Receptionist Agent",
+  "agent_id": "698ed3cbac05507136da6d90",
+  "description": "Professional voice receptionist that handles inbound calls\u2014greets callers warmly, answers FAQs using business knowledge base, identifies caller intent, routes calls to departments, takes detailed messages, and schedules appointments on Google Calendar",
+  "agent_type": "voice",
+  "accessor": "websocket",
+  "auto_generated": true
+}
